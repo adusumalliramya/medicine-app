@@ -33,26 +33,31 @@ searchMedicine() {
   this.medicines = [];
 
   this.medicineService
-    .searchMedicine(this.searchText.trim())
-    .subscribe({
+  .searchMedicine(this.searchText.trim())
+  .subscribe({
 
-      next: (response: any) => {
+    next: (response: any) => {
 
-        this.medicines = response;
+      console.log('API Response:', response);
 
-        this.loading = false;
+      this.medicines = response;
 
-      },
+      this.loading = false;
 
-      error: (error) => {
+      this.cdr.detectChanges();
 
-        console.log(error);
+    },
 
-        this.loading = false;
+    error: (error) => {
 
-      }
+      console.log(error);
 
-    });
+      this.loading = false;
+
+      this.cdr.detectChanges();
+
+    }
+});
 
 }
 
