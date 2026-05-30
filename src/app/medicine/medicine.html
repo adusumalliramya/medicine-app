@@ -1,0 +1,357 @@
+<div class="main-container">
+
+  <!-- Header -->
+
+  <div class="top-header">
+
+    <h2>EazyPharmacy Research Tool</h2>
+
+    <span>Inventory Executive</span>
+
+  </div>
+
+  <!-- Search -->
+
+  <div class="search-container">
+
+    <input
+      type="text"
+      placeholder="Search Medicine"
+      [(ngModel)]="searchText"
+      (keyup.enter)="searchMedicine()"
+    />
+
+    <button (click)="searchMedicine()">
+      Search
+    </button>
+
+  </div>
+  <div class="loading-message" *ngIf="loading">
+  🔍 Loading medicine details...
+</div>
+
+  <!-- Main Content -->
+
+  <div class="content-section">
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+      <h2>Data Sources</h2>
+
+      <div class="source-item">
+
+        <input
+          type="checkbox"
+          [checked]="selectedTabs.includes('1mg')"
+          (change)="toggleSource('1mg')"
+        />
+
+        <label>1mg</label>
+
+      </div>
+
+      <div class="source-item">
+
+        <input
+          type="checkbox"
+          [checked]="selectedTabs.includes('Apollo')"
+          (change)="toggleSource('Apollo')"
+        />
+
+        <label>Apollo</label>
+
+      </div>
+
+      <div class="source-item">
+
+        <input
+          type="checkbox"
+          [checked]="selectedTabs.includes('Netmeds')"
+          (change)="toggleSource('Netmeds')"
+        />
+
+        <label>Netmeds</label>
+
+      </div>
+
+      <div class="source-item">
+
+        <input
+          type="checkbox"
+          [checked]="selectedTabs.includes('PharmEasy')"
+          (change)="toggleSource('PharmEasy')"
+        />
+
+        <label>PharmEasy</label>
+
+      </div>
+
+      <div class="source-item">
+
+        <input
+          type="checkbox"
+          [checked]="selectedTabs.includes('Google')"
+          (change)="toggleSource('Google')"
+        />
+
+        <label>Google</label>
+
+      </div>
+
+      <div class="source-item">
+
+        <input
+          type="checkbox"
+          [checked]="selectedTabs.includes('Supertails')"
+          (change)="toggleSource('Supertails')"
+        />
+
+        <label>Supertails</label>
+
+      </div>
+
+      <div class="source-item">
+
+        <input
+          type="checkbox"
+          [checked]="selectedTabs.includes('LoyalPetZone')"
+          (change)="toggleSource('LoyalPetZone')"
+        />
+
+        <label>LoyalPetZone</label>
+
+      </div>
+
+      <div class="source-item">
+
+        <input
+          type="checkbox"
+          [checked]="selectedTabs.includes('IndiaMart')"
+          (change)="toggleSource('IndiaMart')"
+        />
+
+        <label>IndiaMart</label>
+
+      </div>
+
+      <div class="source-item">
+
+        <input
+          type="checkbox"
+          [checked]="selectedTabs.includes('HeadsUpForTails')"
+          (change)="toggleSource('HeadsUpForTails')"
+        />
+
+        <label>HeadsUpForTails</label>
+
+      </div>
+
+    </div>
+
+    <!-- Results -->
+
+    <div class="result-section">
+
+      <!-- Platform Buttons -->
+
+      <div class="tabs">
+
+        <button
+          class="tab-btn"
+          [class.active-tab]="selectedTabs.includes('1mg')">
+          1mg
+        </button>
+
+        <button
+          class="tab-btn"
+          [class.active-tab]="selectedTabs.includes('Apollo')">
+          Apollo
+        </button>
+
+        <button
+          class="tab-btn"
+          [class.active-tab]="selectedTabs.includes('Netmeds')">
+          Netmeds
+        </button>
+
+        <button
+          class="tab-btn"
+          [class.active-tab]="selectedTabs.includes('PharmEasy')">
+          PharmEasy
+        </button>
+
+        <button
+          class="tab-btn"
+          [class.active-tab]="selectedTabs.includes('Google')">
+          Google
+        </button>
+
+        <button
+          class="tab-btn"
+          [class.active-tab]="selectedTabs.includes('Supertails')">
+          Supertails
+        </button>
+
+        <button
+          class="tab-btn"
+          [class.active-tab]="selectedTabs.includes('LoyalPetZone')">
+          LoyalPetZone
+        </button>
+
+        <button
+          class="tab-btn"
+          [class.active-tab]="selectedTabs.includes('IndiaMart')">
+          IndiaMart
+        </button>
+
+        <button
+          class="tab-btn"
+          [class.active-tab]="selectedTabs.includes('HeadsUpForTails')">
+          HeadsUpForTails
+        </button>
+
+      </div>
+<div
+  class="medicine-details"
+  *ngFor="let medicine of medicines">
+
+  <!-- Medicine Name -->
+
+  <div class="info-row">
+
+    <span>
+      <b>Medicine Name:</b>
+      {{ medicine['Medicine Name'] }}
+    </span>
+
+    <button
+      class="copy-btn"
+      (click)="copyText(medicine['Medicine Name'])">
+      ⧉
+    </button>
+
+  </div>
+
+  <!-- Manufacturer -->
+
+  <div class="info-row">
+
+    <span>
+      <b>Manufacturer:</b>
+      {{ medicine['Manufacturer'] }}
+    </span>
+
+    <button
+      class="copy-btn"
+      (click)="copyText(medicine['Manufacturer'])">
+      ⧉
+    </button>
+
+  </div>
+
+  <!-- Salt Composition -->
+
+  <div class="info-row">
+
+    <span>
+      <b>Salt Composition:</b>
+      {{ medicine['Salt Composition'] }}
+    </span>
+
+    <button
+      class="copy-btn"
+      (click)="copyText(medicine['Salt Composition'])">
+      ⧉
+    </button>
+
+  </div>
+
+  <!-- Pack Type -->
+
+  <div class="info-row">
+
+    <span>
+      <b>Pack Type:</b>
+      {{ medicine['Pack Type'] }}
+    </span>
+
+    <button
+      class="copy-btn"
+      (click)="copyText(medicine['Pack Type'])">
+      ⧉
+    </button>
+
+  </div>
+
+  <!-- Quantity -->
+
+  <div class="info-row">
+
+    <span>
+      <b>Quantity:</b>
+      {{ medicine['Quantity'] }}
+    </span>
+
+    <button
+      class="copy-btn"
+      (click)="copyText(medicine['Quantity'])">
+      ⧉
+    </button>
+
+  </div>
+
+  <!-- Storage -->
+
+  <div class="info-row">
+
+    <span>
+      <b>Storage:</b>
+      {{ medicine['Storage'] }}
+    </span>
+
+    <button
+      class="copy-btn"
+      (click)="copyText(medicine['Storage'])">
+      ⧉
+    </button>
+
+  </div>
+
+  <!-- Prescription -->
+
+  <div class="info-row">
+
+    <span>
+      <b>Prescription Required:</b>
+      {{ medicine['Prescription Required'] }}
+    </span>
+
+    <button
+      class="copy-btn"
+      (click)="copyText(medicine['Prescription Required'])">
+      ⧉
+    </button>
+
+  </div>
+
+  <!-- URL -->
+
+  <div class="info-row">
+
+    <a
+      [href]="medicine['Medicine URL']"
+      target="_blank">
+      Open Product
+    </a>
+
+    <button
+      class="copy-btn"
+      (click)="copyText(medicine['Medicine URL'])">
+      ⧉
+    </button>
+
+  </div>
+
+</div>
