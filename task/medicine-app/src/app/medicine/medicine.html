@@ -1,0 +1,165 @@
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+
+    <h1>💊 EazyPharmacy Medicine Search Tool</h1>
+
+    <p>Quick medicine metadata search</p>
+
+  </div>
+
+  <!-- PHARMA BUTTONS -->
+  <div class="pharma-buttons">
+
+    <button class="tata">
+
+      💊 Tata 1mg
+
+    </button>
+
+    <button class="apollo">
+
+      🏥 Apollo
+
+    </button>
+
+    <button class="pharmeasy">
+
+      🩺 PharmEasy
+
+    </button>
+
+    <button class="google">
+
+      🔍 Google
+
+    </button>
+
+  </div>
+
+  <!-- SEARCH SECTION -->
+  <div class="search-section">
+
+    <input
+      type="text"
+      placeholder="Enter medicines like: dolo 650,crocin,pan-d"
+      [(ngModel)]="searchText"
+      (keyup.enter)="searchMedicine()"
+    />
+
+    <button
+      class="search-btn"
+      (click)="searchMedicine()"
+    >
+
+      Search
+
+    </button>
+
+  </div>
+
+  <!-- LOADING -->
+  <div
+    *ngIf="loading"
+    class="loading"
+  >
+
+    Loading medicines...
+
+  </div>
+
+  <!-- NO DATA -->
+  <div
+    *ngIf="!loading && medicines.length === 0"
+    class="no-data"
+  >
+
+    No medicines searched
+
+  </div>
+
+  <!-- MEDICINE CARDS -->
+  <div
+    *ngFor="let medicine of medicines"
+    class="medicine-card"
+  >
+
+    <!-- TITLE -->
+    <div class="card-header">
+
+      <h2>
+
+        {{ medicine['Medicine Name'] }}
+
+      </h2>
+
+    </div>
+
+    <!-- TABLE -->
+    <table>
+
+      <tr>
+        <td class="label">Medicine Name</td>
+        <td>{{ medicine['Medicine Name'] }}</td>
+      </tr>
+
+      <tr>
+        <td class="label">Salt Composition</td>
+        <td>{{ medicine['Salt Composition'] }}</td>
+      </tr>
+
+      <tr>
+        <td class="label">Manufacturer</td>
+        <td>{{ medicine['Manufacturer'] }}</td>
+      </tr>
+
+      <tr>
+        <td class="label">Storage</td>
+        <td>{{ medicine['Storage'] }}</td>
+      </tr>
+
+      <tr>
+        <td class="label">Prescription Required</td>
+        <td>{{ medicine['Prescription Required'] }}</td>
+      </tr>
+
+      <tr>
+        <td class="label">Pack Type</td>
+        <td>{{ medicine['Pack Type'] }}</td>
+      </tr>
+
+      <tr>
+        <td class="label">Quantity</td>
+        <td>{{ medicine['Quantity'] }}</td>
+      </tr>
+
+      <tr>
+        <td class="label">Medicine URL</td>
+
+        <td>
+
+          <a
+            [href]="medicine['Medicine URL']"
+            target="_blank"
+          >
+
+            Open Medicine
+
+          </a>
+
+        </td>
+
+      </tr>
+
+      <tr>
+        <td class="label">Search Keyword</td>
+        <td>{{ medicine['searched_name'] }}</td>
+      </tr>
+
+
+    </table>
+
+  </div>
+
+</div>

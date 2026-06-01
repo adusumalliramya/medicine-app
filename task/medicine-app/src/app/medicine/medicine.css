@@ -1,0 +1,312 @@
+/* =========================================
+BODY
+========================================= */
+
+body {
+
+  margin: 0;
+  padding: 0;
+
+  background: #f3f4f6;
+
+  font-family: Arial, sans-serif;
+
+}
+
+/* =========================================
+CONTAINER
+========================================= */
+
+.container {
+
+  width: 80%;
+
+  margin: auto;
+
+  margin-top: 40px;
+
+}
+
+/* =========================================
+HEADER
+========================================= */
+
+.header {
+
+  background: #0d4d8b;
+
+  color: white;
+
+  text-align: center;
+
+  padding: 40px;
+
+  border-radius: 18px;
+
+}
+
+.header h1 {
+
+  margin: 0;
+
+  font-size: 40px;
+
+  font-weight: bold;
+
+}
+
+.header p {
+
+  margin-top: 10px;
+
+  font-size: 20px;
+
+}
+
+/* =========================================
+PHARMA BUTTONS
+========================================= */
+
+.pharma-buttons {
+
+  margin-top: 30px;
+
+  display: flex;
+
+  gap: 15px;
+
+}
+
+.pharma-buttons button {
+
+  border: none;
+
+  padding: 12px 24px;
+
+  border-radius: 10px;
+
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+}
+
+/* BUTTON COLORS */
+
+.tata {
+
+  background: #ff4d4d;
+
+}
+
+.apollo {
+
+  background: #4b5bdc;
+
+}
+
+.pharmeasy {
+
+  background: #7a3fe0;
+
+}
+
+.google {
+
+  background: #2fa84f;
+
+}
+
+/* =========================================
+SEARCH BAR
+========================================= */
+
+.search-section {
+
+  margin-top: 25px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 20px;
+
+}
+
+.search-section input {
+
+  flex: 1;
+
+  padding: 20px;
+
+  border: 2px solid #333;
+
+  border-radius: 15px;
+
+  font-size: 20px;
+
+  outline: none;
+
+}
+
+.search-btn {
+
+  background: #0d4d8b;
+
+  color: white;
+
+  border: none;
+
+  width: 140px;
+
+  height: 65px;
+
+  border-radius: 15px;
+
+  font-size: 20px;
+
+  cursor: pointer;
+
+}
+
+/* =========================================
+LOADING
+========================================= */
+
+.loading {
+
+  margin-top: 20px;
+
+  font-size: 22px;
+
+  color: blue;
+
+  font-weight: bold;
+
+}
+
+/* =========================================
+NO DATA
+========================================= */
+
+.no-data {
+
+  margin-top: 20px;
+
+  font-size: 22px;
+
+  color: red;
+
+}
+
+/* =========================================
+MEDICINE CARD
+========================================= */
+
+.medicine-card {
+
+  margin-top: 40px;
+
+  background: white;
+
+  padding: 30px;
+
+  border-radius: 15px;
+
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+
+}
+
+/* =========================================
+CARD HEADER
+========================================= */
+
+.card-header {
+
+  margin-bottom: 20px;
+
+}
+
+.card-header h2 {
+
+  margin: 0;
+
+  font-size: 34px;
+
+}
+
+/* =========================================
+TABLE
+========================================= */
+
+table {
+
+  width: 100%;
+
+  border-collapse: collapse;
+
+}
+
+td {
+
+  border: 1px solid #ddd;
+
+  padding: 18px;
+
+  font-size: 18px;
+
+}
+
+.label {
+
+  background: #f3f3f3;
+
+  font-weight: bold;
+
+  width: 300px;
+
+}
+
+/* =========================================
+STATUS
+========================================= */
+
+.success {
+
+  color: green;
+
+  font-weight: bold;
+
+}
+
+.failed {
+
+  color: red;
+
+  font-weight: bold;
+
+}
+
+/* =========================================
+LINK
+========================================= */
+
+a {
+
+  color: blue;
+
+  text-decoration: none;
+
+  font-weight: bold;
+
+}
+
+a:hover {
+
+  text-decoration: underline;
+
+}
